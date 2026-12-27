@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1 — 2026-12-27 (private candidate; not installed)
+
+- Prevent false complete decision lists when the local materialized register is corrupted: show/desk require same-snapshot replay and projection equality.
+- Add optional trusted head/revision to both view commands; coherent rollback otherwise remains undetectable.
+- Preserve output and SQLite schema, event transitions, existing approvals and backup format.
+- 10 added regression cases; 48 existing tests retained; verified baseline database readback and restore compatibility.
+- Full replay costs more read work; no remote, production or distributed guarantees.
+
 ## 0.1.0 — initial generic release (not installed)
 
 - Added a dependency-free CLI, single SQLite register and ordered replay-checked event history.

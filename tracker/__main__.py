@@ -10,7 +10,7 @@ def main():
     for name in ("init","show","verify","desk"):
         a = s.add_parser(name)
         a.add_argument("database")
-        if name == "verify":
+        if name in ("verify", "show", "desk"):
             a.add_argument("--expected-head")
             a.add_argument("--expected-revision",type=int)
         if name == "desk":
@@ -30,9 +30,9 @@ def main():
         elif args.cmd=="verify":
             result=core.verify(args.database,args.expected_head,args.expected_revision)
         elif args.cmd=="show":
-            result=core.projects(args.database)
+            result=core.projects(args.database,args.expected_head,args.expected_revision)
         elif args.cmd=="desk":
-            result=core.decision_desk(args.database,args.as_of,args.stale_days)
+            result=core.decision_desk(args.database,args.as_of,args.stale_days,args.expected_head,args.expected_revision)
         elif args.cmd=="apply":
             result=core.apply(args.database,**json.loads(Path(args.request).read_text()))
         elif args.cmd=="backup":

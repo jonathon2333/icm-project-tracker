@@ -1,6 +1,6 @@
 # Supported commands and schema
 
-Operate on an isolated local database, or on a specifically authorized private copy. Use `python -m tracker show DB` to retrieve current global revision and hash. Supply one JSON request to `python -m tracker apply DB REQUEST.json`.
+Operate on an isolated local database, or on a specifically authorized private copy. Use `python -m tracker show DB` to retrieve current global revision and hash. Both show and desk perform full replay and projection comparison in a single read-only SQLite transaction. A mismatch returns HOLD (exit 2, no JSON). Do not interpret failure as no decisions or projects. Pass `--expected-head SHA256` and/or `--expected-revision N` to either when comparing with a separately trusted checkpoint; refresh the trusted checkpoint only from independently reviewed evidence. A verified view is one consistent snapshot, which may be older than a concurrently committed update. Supply one JSON request to `python -m tracker apply DB REQUEST.json`.
 
 ```json
 {

@@ -301,59 +301,65 @@ def apply(path, *, event_id, project_id, action, payload, expected_rev, at=None)
                   (project_id,rev,canonical(state)))
         return {"rev":rev, "event_hash":h, "duplicate":False}
 
+def _verify_connection(c, expected_head=None, expected_revision=None):
+    """Replay and compare projection using the caller's single read snapshot."""
+    if c.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
+        raise TrackerError("SQLite integrity check failed")
+    states = {}
+    prev = GENESIS
+    last_at = None
+    rev = 0
+    for row in c.execute("SELECT * FROM events ORDER BY rev"):
+        rev += 1
+        if row["rev"] != rev or row["prev_hash"] != prev:
+            raise TrackerError("event sequence or chain mismatch")
+        if last_at is not None and stamp(row["at"]) < stamp(last_at):
+            raise TrackerError("event ordering mismatch")
+        last_at = row["at"]
+        request = json.loads(row["request_json"])
+        if request["expected_rev"] != rev - 1:
+            raise TrackerError("event revision mismatch")
+        pid = row["project_id"]
+        ident(pid, "project id")
+        ident(row["event_id"], "event id")
+        state = transition(states[pid][1] if pid in states else None, row["action"], request["payload"], row["at"])
+        ev = event_object(rev,row["event_id"],row["at"],pid,row["action"],request,prev,state)
+        if canonical(state) != row["state_json"] or sha(ev) != row["event_hash"]:
+            raise TrackerError("event hash or transition mismatch")
+        prev = row["event_hash"]
+        states[pid] = (rev,state)
+    actual = {row["project_id"]:(row["rev"],json.loads(row["state_json"])) for row in c.execute("SELECT * FROM projects")}
+    if states != actual:
+        raise TrackerError("materialized state mismatch")
+    if expected_head is not None:
+        digest(expected_head, "trusted head")
+        if prev != expected_head:
+            raise TrackerError("trusted head mismatch")
+    if expected_revision is not None:
+        if type(expected_revision) is not int or rev != expected_revision:
+            raise TrackerError("trusted revision mismatch")
+    return {"verified":True,"revision":rev,"head_sha256":prev,"projects":len(states)}, states
+
 def verify(path, expected_head=None, expected_revision=None):
     """Replays each transition and compares complete materialized state; no mutation."""
     with connect(path, True) as c:
         c.execute("BEGIN")
-        if c.execute("PRAGMA integrity_check").fetchone()[0] != "ok":
-            raise TrackerError("SQLite integrity check failed")
-        states = {}
-        prev = GENESIS
-        last_at = None
-        rev = 0
-        for row in c.execute("SELECT * FROM events ORDER BY rev"):
-            rev += 1
-            if row["rev"] != rev or row["prev_hash"] != prev:
-                raise TrackerError("event sequence or chain mismatch")
-            if last_at is not None and stamp(row["at"]) < stamp(last_at):
-                raise TrackerError("event ordering mismatch")
-            last_at = row["at"]
-            request = json.loads(row["request_json"])
-            if request["expected_rev"] != rev - 1:
-                raise TrackerError("event revision mismatch")
-            pid = row["project_id"]
-            ident(pid, "project id")
-            ident(row["event_id"], "event id")
-            state = transition(states[pid][1] if pid in states else None, row["action"], request["payload"], row["at"])
-            ev = event_object(rev,row["event_id"],row["at"],pid,row["action"],request,prev,state)
-            if canonical(state) != row["state_json"] or sha(ev) != row["event_hash"]:
-                raise TrackerError("event hash or transition mismatch")
-            prev = row["event_hash"]
-            states[pid] = (rev,state)
-        actual = {row["project_id"]:(row["rev"],json.loads(row["state_json"])) for row in c.execute("SELECT * FROM projects")}
-        if states != actual:
-            raise TrackerError("materialized state mismatch")
-        if expected_head is not None:
-            digest(expected_head, "trusted head")
-            if prev != expected_head:
-                raise TrackerError("trusted head mismatch")
-        if expected_revision is not None:
-            if type(expected_revision) is not int or rev != expected_revision:
-                raise TrackerError("trusted revision mismatch")
-        return {"verified":True,"revision":rev,"head_sha256":prev,"projects":len(states)}
+        receipt, _ = _verify_connection(c, expected_head, expected_revision)
+        return receipt
 
-def projects(path):
+def projects(path, expected_head=None, expected_revision=None):
+    """Show only replay-verified rows from the same read snapshot."""
     with connect(path, True) as c:
         c.execute("BEGIN")
-        rev, h = head(c)
-        rows = [{"id":r["project_id"],"revision":r["rev"],**json.loads(r["state_json"])} for r in c.execute("SELECT * FROM projects ORDER BY project_id")]
-        return {"revision":rev,"head_sha256":h,"projects":rows}
+        receipt, states = _verify_connection(c, expected_head, expected_revision)
+        rows = [{"id":pid,"revision":rev,**state} for pid,(rev,state) in sorted(states.items())]
+        return {"revision":receipt["revision"],"head_sha256":receipt["head_sha256"],"projects":rows}
 
-def decision_desk(path, at=None, stale_days=7):
+def decision_desk(path, at=None, stale_days=7, expected_head=None, expected_revision=None):
     t = stamp(at or now())
     if type(stale_days) is not int or stale_days < 1:
         raise TrackerError("stale_days must be positive integer")
-    snap = projects(path)
+    snap = projects(path, expected_head, expected_revision)
     results = []
     for p in snap["projects"]:
         for did, d in p["decisions"].items():

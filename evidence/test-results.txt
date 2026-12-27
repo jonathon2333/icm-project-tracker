@@ -1,13 +1,17 @@
-ICM project tracker version 0.1.0 | local fictional fixtures | MIT generic package
+ICM project tracker version 0.1.1 | private upgrade candidate | fictional local fixtures only
 Python 3.12.16 SQLite 3.55.0
-Walkthrough: register one project, exact event retry, stale desk, actual backup and independent restore.
-Observed duplicate=true rev=1; complete desk coverage=1; stale_evidence item present.
-Observed copy-not-restored and restored-and-checked-not-activated labels; current/restored projections exactly identical.
-Observed revision 1 head SHA-256 83f706637c85eb20bee96bd249550ee3a0b6a1a43559b7f9e8429f58eaaf7f72
-No actual project data, production service integration, real human approval or live rollout tested.
+Baseline exact public HEAD 1dbd40e3e97b47d6a1ca0225a8b67e42eee5167f, 16 manifest entries and 48 tests passed.
+Expected: a view must not report complete coverage when a pending decision is missing from its materialized state.
+Observed baseline:
+clean {'projects': 1, 'complete': True} ['decision', 'stale_evidence']
+tampered show decisions: {}
+tampered desk {'projects': 1, 'complete': True} ['stale_evidence']
+separate verify HOLD: materialized state mismatch
 
+Candidate: show and desk now compare ledger replay and projection using one transaction and return no JSON on HOLD. Tests cover hidden decision, missing/ghost project, projection revision, corrupt event, trusted coherent rollback, CLI failure, clean control, optional trusted pins, and an actual concurrent WAL commit while a read snapshot is open.
+A v0.1.0-created database gave byte-identical clean show and desk JSON with v0.1.1. Its v0.1.0 checkpoint restored separately using the candidate and showed byte-identical register content. Existing 48 tests and all 10 new tests passed.
+No real project data, production integration, human approval, source-network access or remote restore tested. Local read gate only; cannot detect independently unpinned coherent rollback and is not an authorization system.
 Full regression output:
-
 test_approval_old_version_no_substitute (test_tracker.Cases.test_approval_old_version_no_substitute) ... ok
 test_approval_separate_from_promotion (test_tracker.Cases.test_approval_separate_from_promotion) ... ok
 test_approved_candidate_waits_for_receipt (test_tracker.Cases.test_approved_candidate_waits_for_receipt) ... ok
@@ -56,9 +60,18 @@ test_unqualified_version_refused (test_tracker.Cases.test_unqualified_version_re
 test_valid_registration_fields (test_tracker.Cases.test_valid_registration_fields) ... ok
 test_wrong_approval_hash_refused (test_tracker.Cases.test_wrong_approval_hash_refused) ... ok
 test_wrong_manifest_head_refused (test_tracker.Cases.test_wrong_manifest_head_refused) ... ok
+test_clean_views_keep_shape_and_decision (test_verified_views.VerifiedViews.test_clean_views_keep_shape_and_decision) ... ok
+test_cli_no_false_complete_or_partial_json (test_verified_views.VerifiedViews.test_cli_no_false_complete_or_partial_json) ... ok
+test_cli_trusted_pin_options (test_verified_views.VerifiedViews.test_cli_trusted_pin_options) ... ok
+test_coherent_rollback_requires_trusted_pin (test_verified_views.VerifiedViews.test_coherent_rollback_requires_trusted_pin) ... ok
+test_concurrent_wal_commit_does_not_mix_snapshot (test_verified_views.VerifiedViews.test_concurrent_wal_commit_does_not_mix_snapshot) ... ok
+test_corrupt_event_chain_refused (test_verified_views.VerifiedViews.test_corrupt_event_chain_refused) ... ok
+test_ghost_project_refused (test_verified_views.VerifiedViews.test_ghost_project_refused) ... ok
+test_hidden_decision_projection_refused (test_verified_views.VerifiedViews.test_hidden_decision_projection_refused) ... ok
+test_missing_project_refused (test_verified_views.VerifiedViews.test_missing_project_refused) ... ok
+test_projection_revision_mismatch_refused (test_verified_views.VerifiedViews.test_projection_revision_mismatch_refused) ... ok
 
 ----------------------------------------------------------------------
-Ran 48 tests in 0.774s
+Ran 58 tests in 0.527s
 
 OK
-

@@ -1,7 +1,7 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
-  "scope": "generic implementation and fictional fixtures; not a production rollout",
+  "scope": "generic private candidate with fictional fixtures; no production rollout",
   "files": [
     {
       "path": ".gitignore",
@@ -10,8 +10,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 666,
-      "sha256": "f2359dd6980a365dc457db93f6a04cb5efb11acbd8d7349b045e546fded7c872"
+      "bytes": 1291,
+      "sha256": "ee798417fb9fc60d6bb420bb64c8f5d2736e6bebc4839c4e08bd249ef055ac2e"
     },
     {
       "path": "LICENSE",
@@ -20,23 +20,23 @@
     },
     {
       "path": "README.md",
-      "bytes": 5417,
-      "sha256": "7062050237dcff4daa2e0850f67f2b17b313ab7fd5ed7d3a7c7936d9e45aec06"
+      "bytes": 6175,
+      "sha256": "138aea85f587ae9139d116addc6a369324b60fec1e0e42e979115bb57f0961d3"
     },
     {
       "path": "START-HERE.md",
-      "bytes": 1129,
-      "sha256": "f058790e03d9a6006f19de1b2ad5cc4a3ea71a637e27d319f4ed5e2acb1db3e8"
+      "bytes": 1417,
+      "sha256": "42334177dcd00729555e611419d2cd860b9604c2d4c841d15ba2524ce50346d7"
     },
     {
       "path": "docs/CONNECTIONS.md",
-      "bytes": 3406,
-      "sha256": "a3675cfde8a2bf54c72c421bd5b23a3998933d0884a4e850fa643f74bd7ee577"
+      "bytes": 3515,
+      "sha256": "522288fd1ebbbd50cbbfee01ef698156fd8c07d9edf188c5a0371aeebff59fdf"
     },
     {
       "path": "evidence/test-results.txt",
-      "bytes": 5275,
-      "sha256": "be19a13745b54ef6f1824cc10bb66843ea7eabbcdc68dcc8d4308441b9796b51"
+      "bytes": 7226,
+      "sha256": "f398e3ddde71dc0a992194f7c6d9d2a75045e8220eca2a3b061d79643f67387c"
     },
     {
       "path": "examples/register.json",
@@ -50,18 +50,18 @@
     },
     {
       "path": "skill/icm-project-tracker/SKILL.md",
-      "bytes": 2388,
-      "sha256": "e47a316a2372b2bbcb82f19d330ed5001fa8ae14c663b75fbe5f5fb0fa054413"
+      "bytes": 2659,
+      "sha256": "d3f3a8e593187b56e456c51cebd53c7a204513704f1d4c67788c436b81c0b284"
     },
     {
       "path": "skill/icm-project-tracker/references/operations.md",
-      "bytes": 2888,
-      "sha256": "0cb7564c0b1c806e1214c78ebee85cbc81221a86404749c5257a1506ce55d61f"
+      "bytes": 3391,
+      "sha256": "ff87685280f6ed00ddee3a14ea14b3b8522175f43c5124d4ee2c347c990c9093"
     },
     {
       "path": "skill/icm-project-tracker/references/recovery.md",
-      "bytes": 1610,
-      "sha256": "3257a56a822034a4fdc26c1170069f950feec61ae367d110557df99e18683b7d"
+      "bytes": 1664,
+      "sha256": "742c8a5da405acfddb12005729618260a23319b3554b5deba0791df1bd05059b"
     },
     {
       "path": "tests/test_tracker.py",
@@ -69,19 +69,24 @@
       "sha256": "ba06f9d48b03ecaa9afde5943072024c7d1b01a5684b4ee996467a7086e2e3a4"
     },
     {
+      "path": "tests/test_verified_views.py",
+      "bytes": 5643,
+      "sha256": "0f446fc6a86a913b02d7d08b096772221885ec078c359101db5e71437b3d3e42"
+    },
+    {
       "path": "tracker/__init__.py",
       "bytes": 71,
-      "sha256": "3d30552d3cb3af5098fb3cb60fbc8b1070d0b4fa1f46bcf42d5ce46ad1a6891d"
+      "sha256": "0557b396f9920eabdb8572d2f3dbf4a6caf521a2b911b91a1aa2d0a59ba58915"
     },
     {
       "path": "tracker/__main__.py",
-      "bytes": 1878,
-      "sha256": "effcd4ca0393515bccc19916a73309957e3df9963ceea6f80606b84fef62719d"
+      "bytes": 1980,
+      "sha256": "1c1a34d445942b4858d59deb12de09196d978a2c76b34715451e4f39fad9f136"
     },
     {
       "path": "tracker/core.py",
-      "bytes": 22767,
-      "sha256": "d67d6478563dc7c5d5612177de46dd94f42c9a8c61a2b5db928b3b6324d6a8da"
+      "bytes": 23112,
+      "sha256": "419e1d830f35f1d714ef1301d88b0b6cfbdd1febefbebcc7cfedaf6cd8e12c45"
     }
   ]
 }
