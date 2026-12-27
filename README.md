@@ -1,5 +1,7 @@
 # ICM project tracker
 
+**Connection requirements:** [Connected components, setup and verification](docs/CONNECTIONS.md).
+
 **Version 0.1.0 • MIT-licensed generic reference • no remote side effects**
 
 A reusable project tracking pattern for durable handoffs. One authoritative register, one append-only event interface, and derived views instead of duplicate trackers or status guessed from scheduled work.

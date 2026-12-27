@@ -20,13 +20,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 5318,
-      "sha256": "18cf6bdd248050a902eb05f581cf563b55e5406ba442fca97ccc85fcc1312bc9"
+      "bytes": 5417,
+      "sha256": "7062050237dcff4daa2e0850f67f2b17b313ab7fd5ed7d3a7c7936d9e45aec06"
     },
     {
       "path": "START-HERE.md",
       "bytes": 1129,
       "sha256": "f058790e03d9a6006f19de1b2ad5cc4a3ea71a637e27d319f4ed5e2acb1db3e8"
+    },
+    {
+      "path": "docs/CONNECTIONS.md",
+      "bytes": 3406,
+      "sha256": "a3675cfde8a2bf54c72c421bd5b23a3998933d0884a4e850fa643f74bd7ee577"
     },
     {
       "path": "evidence/test-results.txt",
