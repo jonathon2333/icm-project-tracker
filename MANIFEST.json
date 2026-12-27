@@ -1,0 +1,82 @@
+{
+  "version": "0.1.0",
+  "license": "MIT",
+  "scope": "generic implementation and fictional fixtures; not a production rollout",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 86,
+      "sha256": "0b008051b39b0d10f8f18d100ce78b6152e4cf1aa49a2d5f1babd3bf22d8576b"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 666,
+      "sha256": "f2359dd6980a365dc457db93f6a04cb5efb11acbd8d7349b045e546fded7c872"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1073,
+      "sha256": "175f886659404cf8f15bec647096b6329ee733cc416b115b68f4563df5ca4860"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5318,
+      "sha256": "18cf6bdd248050a902eb05f581cf563b55e5406ba442fca97ccc85fcc1312bc9"
+    },
+    {
+      "path": "START-HERE.md",
+      "bytes": 1129,
+      "sha256": "f058790e03d9a6006f19de1b2ad5cc4a3ea71a637e27d319f4ed5e2acb1db3e8"
+    },
+    {
+      "path": "evidence/test-results.txt",
+      "bytes": 5275,
+      "sha256": "be19a13745b54ef6f1824cc10bb66843ea7eabbcdc68dcc8d4308441b9796b51"
+    },
+    {
+      "path": "examples/register.json",
+      "bytes": 319,
+      "sha256": "d5abfdeb785094e2ab10e5a3a7f8134f2d67f7f6fabfdd9f75311fca4aee9b35"
+    },
+    {
+      "path": "examples/walkthrough.md",
+      "bytes": 1178,
+      "sha256": "4248e8469a869d7f3df2664dcfa07ab66b43bc73fe81110f7fdb29705030a1ee"
+    },
+    {
+      "path": "skill/icm-project-tracker/SKILL.md",
+      "bytes": 2388,
+      "sha256": "e47a316a2372b2bbcb82f19d330ed5001fa8ae14c663b75fbe5f5fb0fa054413"
+    },
+    {
+      "path": "skill/icm-project-tracker/references/operations.md",
+      "bytes": 2888,
+      "sha256": "0cb7564c0b1c806e1214c78ebee85cbc81221a86404749c5257a1506ce55d61f"
+    },
+    {
+      "path": "skill/icm-project-tracker/references/recovery.md",
+      "bytes": 1610,
+      "sha256": "3257a56a822034a4fdc26c1170069f950feec61ae367d110557df99e18683b7d"
+    },
+    {
+      "path": "tests/test_tracker.py",
+      "bytes": 16523,
+      "sha256": "ba06f9d48b03ecaa9afde5943072024c7d1b01a5684b4ee996467a7086e2e3a4"
+    },
+    {
+      "path": "tracker/__init__.py",
+      "bytes": 71,
+      "sha256": "3d30552d3cb3af5098fb3cb60fbc8b1070d0b4fa1f46bcf42d5ce46ad1a6891d"
+    },
+    {
+      "path": "tracker/__main__.py",
+      "bytes": 1878,
+      "sha256": "effcd4ca0393515bccc19916a73309957e3df9963ceea6f80606b84fef62719d"
+    },
+    {
+      "path": "tracker/core.py",
+      "bytes": 22767,
+      "sha256": "d67d6478563dc7c5d5612177de46dd94f42c9a8c61a2b5db928b3b6324d6a8da"
+    }
+  ]
+}

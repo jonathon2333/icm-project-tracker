@@ -1,0 +1,12 @@
+{
+  "event_id": "fixture-registration",
+  "project_id": "fictional-lab",
+  "expected_rev": 0,
+  "action": "register",
+  "at": "2026-01-01T00:00:00+00:00",
+  "payload": {
+    "owner": "Example operator",
+    "source": "https://example.invalid/fictional-lab",
+    "next_action": "Inspect the imaginary lab fixture"
+  }
+}

@@ -1,0 +1,64 @@
+ICM project tracker version 0.1.0 | local fictional fixtures | MIT generic package
+Python 3.12.16 SQLite 3.55.0
+Walkthrough: register one project, exact event retry, stale desk, actual backup and independent restore.
+Observed duplicate=true rev=1; complete desk coverage=1; stale_evidence item present.
+Observed copy-not-restored and restored-and-checked-not-activated labels; current/restored projections exactly identical.
+Observed revision 1 head SHA-256 83f706637c85eb20bee96bd249550ee3a0b6a1a43559b7f9e8429f58eaaf7f72
+No actual project data, production service integration, real human approval or live rollout tested.
+
+Full regression output:
+
+test_approval_old_version_no_substitute (test_tracker.Cases.test_approval_old_version_no_substitute) ... ok
+test_approval_separate_from_promotion (test_tracker.Cases.test_approval_separate_from_promotion) ... ok
+test_approved_candidate_waits_for_receipt (test_tracker.Cases.test_approved_candidate_waits_for_receipt) ... ok
+test_backup_and_restore_with_history_readback (test_tracker.Cases.test_backup_and_restore_with_history_readback) ... ok
+test_blocker_is_derived (test_tracker.Cases.test_blocker_is_derived) ... ok
+test_candidate_no_active_switch (test_tracker.Cases.test_candidate_no_active_switch) ... ok
+test_candidate_supersede_refused (test_tracker.Cases.test_candidate_supersede_refused) ... ok
+test_cannot_patch_active (test_tracker.Cases.test_cannot_patch_active) ... ok
+test_checkpoint_immutable_no_overwrite (test_tracker.Cases.test_checkpoint_immutable_no_overwrite) ... ok
+test_cli_entrypoint (test_tracker.Cases.test_cli_entrypoint) ... ok
+test_competing_writers (test_tracker.Cases.test_competing_writers) ... ok
+test_complete_without_observation_refused (test_tracker.Cases.test_complete_without_observation_refused) ... ok
+test_corrupt_snapshot_refused (test_tracker.Cases.test_corrupt_snapshot_refused) ... ok
+test_crash_before_commit_rollback (test_tracker.Cases.test_crash_before_commit_rollback) ... ok
+test_decision_carryover_across_updates (test_tracker.Cases.test_decision_carryover_across_updates) ... ok
+test_decision_closes_only_with_receipt (test_tracker.Cases.test_decision_closes_only_with_receipt) ... ok
+test_decision_id_never_reused (test_tracker.Cases.test_decision_id_never_reused) ... ok
+test_duplicate_conflicting_payload (test_tracker.Cases.test_duplicate_conflicting_payload) ... ok
+test_duplicate_conflicting_project (test_tracker.Cases.test_duplicate_conflicting_project) ... ok
+test_duplicate_idempotency (test_tracker.Cases.test_duplicate_idempotency) ... ok
+test_event_delete_detected (test_tracker.Cases.test_event_delete_detected) ... ok
+test_event_tamper_detected (test_tracker.Cases.test_event_tamper_detected) ... ok
+test_existing_active_preserved (test_tracker.Cases.test_existing_active_preserved) ... ok
+test_false_human_confirmation_refused (test_tracker.Cases.test_false_human_confirmation_refused) ... ok
+test_future_observation_refused (test_tracker.Cases.test_future_observation_refused) ... ok
+test_handoff_cannot_disappear (test_tracker.Cases.test_handoff_cannot_disappear) ... ok
+test_handoff_overdue_and_receipt (test_tracker.Cases.test_handoff_overdue_and_receipt) ... ok
+test_handoff_requires_new_receipt (test_tracker.Cases.test_handoff_requires_new_receipt) ... ok
+test_hold_needs_blocker (test_tracker.Cases.test_hold_needs_blocker) ... ok
+test_init_and_empty_verify (test_tracker.Cases.test_init_and_empty_verify) ... ok
+test_materialized_state_tampering_detected (test_tracker.Cases.test_materialized_state_tampering_detected) ... ok
+test_non_monotonic_event_refused (test_tracker.Cases.test_non_monotonic_event_refused) ... ok
+test_observed_completed (test_tracker.Cases.test_observed_completed) ... ok
+test_old_observation_refused (test_tracker.Cases.test_old_observation_refused) ... ok
+test_planned_evidence_refused (test_tracker.Cases.test_planned_evidence_refused) ... ok
+test_promotion_needs_release_evidence (test_tracker.Cases.test_promotion_needs_release_evidence) ... ok
+test_promotion_without_approval_refused (test_tracker.Cases.test_promotion_without_approval_refused) ... ok
+test_refuse_init_overwrite (test_tracker.Cases.test_refuse_init_overwrite) ... ok
+test_registration_and_replay (test_tracker.Cases.test_registration_and_replay) ... ok
+test_release_before_approval_refused (test_tracker.Cases.test_release_before_approval_refused) ... ok
+test_revision_conflict (test_tracker.Cases.test_revision_conflict) ... ok
+test_source_change_requires_explicit_status (test_tracker.Cases.test_source_change_requires_explicit_status) ... ok
+test_stale_is_derived_not_status_mutation (test_tracker.Cases.test_stale_is_derived_not_status_mutation) ... ok
+test_trusted_head_detects_coherent_truncation (test_tracker.Cases.test_trusted_head_detects_coherent_truncation) ... ok
+test_unqualified_version_refused (test_tracker.Cases.test_unqualified_version_refused) ... ok
+test_valid_registration_fields (test_tracker.Cases.test_valid_registration_fields) ... ok
+test_wrong_approval_hash_refused (test_tracker.Cases.test_wrong_approval_hash_refused) ... ok
+test_wrong_manifest_head_refused (test_tracker.Cases.test_wrong_manifest_head_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 48 tests in 0.774s
+
+OK
+
